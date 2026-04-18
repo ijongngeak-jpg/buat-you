@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Day for Vina ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff758c;
+            --bg: #1a1a1a; /* Dark mode agar warna pink lebih menyala */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Background Animasi Hati Kecil */
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        /* Card Glassmorphism */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            color: white;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hidden { display: none; opacity: 0; transform: scale(0.8) translateY(30px); }
+        .visible { display: block; opacity: 1; transform: scale(1) translateY(0); }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+        }
+
+        p { line-height: 1.6; font-size: 1.1rem; color: #eee; }
+
+        /* Buttons */
+        .btn-group { margin-top: 30px; }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Quicksand', sans-serif;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6); }
+
+        /* Bagian 2: Typing Text */
+        #typing-text { min-height: 80px; font-style: italic; }
+
+        /* Bagian 3: Kue Mewah */
+        .cake {
+            position: relative;
+            width: 150px;
+            height: 100px;
+            background: #f48fb1;
+            margin: 80px auto 30px;
+            border-radius: 10px 10px 0 0;
+            box-shadow: inset 0 -10px 0 #ad1457;
+        }
+        .cake::before {
+            content: ""; position: absolute; top: -40px; left: 10px;
+            width: 130px; height: 40px; background: #fce4ec; border-radius: 10px 10px 0 0;
+        }
+        .candle {
+            position: absolute; top: -75px; left: 50%; transform: translateX(-50%);
+            width: 10px; height: 35px; background: linear-gradient(#ffd700, #ff8f00);
+            border-radius: 5px;
+        }
+        .flame {
+            position: absolute; top: -25px; left: 50%; transform: translateX(-50%);
+            font-size: 25px; animation: flicker 0.5s infinite alternate;
+        }
+
+        /* Animasi Balon Berwarna-warni */
+        .balloon {
+            position: absolute; bottom: -100px;
+            width: 45px; height: 60px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            z-index: -1;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes flicker { from { opacity: 0.7; transform: translateX(-50%) scale(1); } to { opacity: 1; transform: translateX(-50%) scale(1.2); } }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+        <div id="s1" class="card visible">
+            <h1>Dear, Vina... ❤️</h1>
+            <p>Aku punya sesuatu buat kamu.</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="go(2)">Buka Pesannya ✨</button>
+            </div>
+        </div>
+
+        <div id="s2" class="card hidden">
+            <h1>Selamat Ulang Tahun, sayangggggggggggg</h1>
+            <p id="typing-text"></p>
+            <div id="btn-next-2" style="display: none;">
+                <button class="btn btn-primary" onclick="go(3)">Terakhir... ✨</button>
+            </div>
+        </div>
+
+        <div id="s3" class="card hidden">
+            <h1>Happy Birthday, ayy! </h1>
+            <div class="cake">
+                <div class="candle"><div class="flame">🔥</div></div>
+            </div>
+            <p>Semoga harimu seindah senyummu. Aku bersyukur memilikimu. ❤️</p>
+            <br>
+            <p style="font-weight: bold; color: var(--primary);">I LOVE YOU SOO MUACH!</p>
+            <button class="btn" style="background:none; color:#888; font-size: 0.7rem;" onclick="location.reload()">Mulai Lagi</button>
+        </div>
+    </div>
+
+    <script>
+        // Navigasi Antar Seksi
+        function go(num) {
+            document.querySelectorAll('.card').forEach(c => {
+                c.classList.remove('visible');
+                c.classList.add('hidden');
+            });
+            
+            setTimeout(() => {
+                const active = document.getElementById('s' + num);
+                active.classList.remove('hidden');
+                active.classList.add('visible');
+                
+                if(num === 2) startTyping();
+                if(num === 3) createBalloons();
+            }, 400);
+        }
+
+        // Animasi Mengetik
+        const message = "sayang, di hari ulang tahunmu ini, aku cuma mau bilang kalau kamu adalah hal terbaik yang pernah hadir di hidupku. Tetaplah jadi Vina yang ceria ya... Aku sayang banget sama kamu.";
+        let i = 0;
+        function startTyping() {
+            if (i < message.length) {
+                document.getElementById("typing-text").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(startTyping, 50);
+            } else {
+                document.getElementById("btn-next-2").style.display = "block";
+            }
+        }
+
+        // Animasi Balon
+        function createBalloons() {
+            const colors = ['#ff4d6d', '#ff758c', '#ffb6c1', '#ffd700', '#00f2fe'];
+            setInterval(() => {
+                const b = document.createElement('div');
+                b.className = 'balloon';
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                b.style.animationDuration = (Math.random() * 2 + 4) + 's';
+                b.style.opacity = Math.random();
+                document.body.appendChild(b);
+                setTimeout(() => b.remove(), 6000);
+            }, 400);
+        }
+
+        // Efek Partikel Hati di Background
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.2) this.size -= 0.01;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(255, 77, 109, 0.5)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < 50; i++) particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].size <= 0.2) {
+                    particles.splice(i, 1);
+                    i--;
+                    particles.push(new Particle());
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
